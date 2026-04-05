@@ -1,0 +1,73 @@
+{
+  "name": "dimension-reduction",
+  "version": "0.0.0",
+  "description": "A high-quality TypeScript library for dimension reduction (UMAP) — ultra-simple interface for embedding visualization",
+  "author": "",
+  "license": "MIT",
+  "keywords": [
+    "umap",
+    "dimension-reduction",
+    "embeddings",
+    "visualization",
+    "typescript",
+    "machine-learning",
+    "tsne",
+    "manifold-learning",
+    "pca",
+    "dimensionality-reduction"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:richardanaya/dimension-reduction.git"
+  },
+  "bugs": {
+    "url": "https://github.com/richardanaya/dimension-reduction/issues"
+  },
+  "homepage": "https://github.com/richardanaya/dimension-reduction#readme",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run build && npm test",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "umap-js": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "prettier": "^3.2.5",
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  }
+}
